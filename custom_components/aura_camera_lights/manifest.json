@@ -1,0 +1,12 @@
+{
+  "domain": "aura_camera_lights",
+  "name": "Aura Camera Lights",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://automatewithaura.com",
+  "integration_type": "helper",
+  "iot_class": "calculated",
+  "requirements": [],
+  "version": "1.0.0"
+}

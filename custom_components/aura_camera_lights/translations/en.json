@@ -1,0 +1,87 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a camera lights zone",
+        "description": "Pick the cameras that watch this area and the lights they should turn on. Make one zone per area, for example Front door or Driveway.",
+        "data": {
+          "name": "Zone name",
+          "person_sensors": "Person detection sensors",
+          "motion_sensors": "Motion sensors (optional)",
+          "lights": "Lights to turn on",
+          "active_when": "When should it work?",
+          "start_time": "Start time",
+          "end_time": "End time",
+          "off_delay": "Keep lights on after the last detection",
+          "brightness": "Brightness",
+          "person_only": "Person only (ignore plain motion)"
+        },
+        "data_description": {
+          "person_sensors": "Camera sensors that turn on when a person is seen, for example a Hikvision or ONVIF person detection sensor or Frigate's person sensor.",
+          "motion_sensors": "Plain motion sensors from cameras or PIR sensors. Leave empty if you only want people to count.",
+          "lights": "Lights or light switches. Lights that are already on are left alone.",
+          "start_time": "Only used for \"Between two times\".",
+          "end_time": "Only used for \"Between two times\". It can be after midnight.",
+          "off_delay": "Seconds to wait after nobody is seen before turning the lights off.",
+          "brightness": "Brightness for dimmable lights. Plain switches just turn on.",
+          "person_only": "When on, the motion sensors above are ignored and only person detection turns the lights on."
+        }
+      }
+    },
+    "error": {
+      "no_sensors": "Pick at least one person detection sensor.",
+      "no_lights": "Pick at least one light.",
+      "same_times": "Start and end time can't be the same."
+    },
+    "abort": {
+      "already_configured": "A zone with this name already exists."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Camera lights zone settings",
+        "data": {
+          "person_sensors": "Person detection sensors",
+          "motion_sensors": "Motion sensors (optional)",
+          "lights": "Lights to turn on",
+          "active_when": "When should it work?",
+          "start_time": "Start time",
+          "end_time": "End time",
+          "off_delay": "Keep lights on after the last detection",
+          "brightness": "Brightness",
+          "person_only": "Person only (ignore plain motion)"
+        },
+        "data_description": {
+          "person_sensors": "Camera sensors that turn on when a person is seen.",
+          "motion_sensors": "Plain motion sensors. Leave empty if you only want people to count.",
+          "lights": "Lights that are already on are left alone.",
+          "off_delay": "Seconds to wait after nobody is seen before turning the lights off.",
+          "person_only": "When on, the motion sensors above are ignored."
+        }
+      }
+    },
+    "error": {
+      "no_sensors": "Pick at least one person detection sensor.",
+      "no_lights": "Pick at least one light.",
+      "same_times": "Start and end time can't be the same."
+    }
+  },
+  "selector": {
+    "active_when": {
+      "options": {
+        "always": "Always",
+        "dark": "Only when it's dark (sunset to sunrise)",
+        "time_window": "Between two times"
+      }
+    }
+  },
+  "entity": {
+    "switch": {
+      "enabled": { "name": "Camera lights" }
+    },
+    "binary_sensor": {
+      "lights_held_on": { "name": "Lights held on" }
+    }
+  }
+}
